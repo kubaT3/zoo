@@ -2,7 +2,7 @@
 
 Prawnicze bazy danych: Zoptymalizowanie Obsługi Orzecznictwa. Samouczek do kolokwium z prawniczych baz danych (UWr).
 
-Strona: https://ku8s0n.github.io/zoo/
+Strona: https://kubat3.github.io/zoo/
 
 ## Jak mieć to jako aplikację na telefonie
 
