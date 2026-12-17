@@ -1,6 +1,6 @@
 # Z.O.O
 
-Prawnicze bazy danych: Zoptymalizowanie Obsługi Orzecznictwa. Samouczek do kolokwium z prawniczych baz danych (UWr).
+Prawnicze bazy danych: Zoptymalizowanie Obsługi Orzecznictwa. Samouczek do kolokwium z prawniczych baz danych.
 
 Strona: https://kubat3.github.io/zoo/
 
