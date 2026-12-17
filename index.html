@@ -416,6 +416,12 @@ nav button.on{background:var(--navy);color:#fff;font-weight:bold;border-color:va
 <p><span class="tag tP">P</span> z prezentacji &nbsp; <span class="tag tU">B</span> z bazy materiałów do przedmiotu (nie z baz danych) &nbsp; <span class="tag tD">D</span> dopowiedzenie spoza materiałów, warto sprawdzić w bazie</p>
 <p class="fn"><sup class="f">1</sup> Punktacja według materiałów do przedmiotu udostępnionych na prawo.uwr.edu.pl.</p>
 </div>
+<div class="card" id="appHow">
+<h3>Jak mieć to jako aplikację na telefonie</h3>
+<p>Otwórz tę stronę w przeglądarce na telefonie i dodaj ją do ekranu głównego. Dostaniesz ikonę, pełny ekran i działanie bez internetu (po pierwszym wejściu).</p>
+<p><b>Android (Chrome):</b> menu z trzema kropkami, potem „Zainstaluj aplikację” (czasem „Dodaj do ekranu głównego”).<br><b>iPhone (Safari, nie Chrome):</b> przycisk Udostępnij, potem „Do ekranu początkowego”.</p>
+<p class="mut">Postęp zapisuje się osobno w każdej przeglądarce i w zainstalowanej aplikacji, więc nie przenosi się między telefonem a komputerem.</p>
+</div>
 <div class="card">
 <h3>Plan nauki i postęp</h3>
 <p class="mut">Poniżej zaproponowana kolejność etapów. To jednak tylko propozycja: samouczek ma pomagać w nauce, więc można z niego korzystać w dowolny sposób i w dowolnej kolejności, np. zacząć od zadań, a do lekcji wracać wtedy, gdy coś nie wychodzi. Paski pokazują postęp ogólny i postęp poszczególnych etapów. Postęp zapisuje się w tej przeglądarce.</p>
@@ -963,6 +969,6 @@ function keepOpen(fn,id){return function(){const el=document.getElementById(id);
 renderTasks=keepOpen(renderTasks,'tasks');renderLessons=keepOpen(renderLessons,'lessons');
 
 </script>
-<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js"))</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js"));if(matchMedia("(display-mode: standalone)").matches||navigator.standalone){var h=document.getElementById("appHow");if(h)h.style.display="none"}</script>
 </body>
 </html>
