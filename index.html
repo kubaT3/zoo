@@ -961,7 +961,7 @@ function decJump(){const o=document.getElementById('decOut');if(!o)return;o.scro
 let ex=null,exT=null;
 function exKeep(){S.curEx=ex||undefined;store()}
 function exTick(){clearInterval(exT);exT=setInterval(()=>{if(ex&&!ex.check){tmUpd();if(ex.end<=Date.now())finishExam()}},1000)}
-function verdict(p){return p<=50?'Niezaliczone. Bernie byłby zawiedziony.':p<=70?'Zaliczone. Bernie powiedziałby, że stać cię na więcej.':p<=81?'Solidnie zaliczone. Bernie byłby zadowolony.':p<=97?'Świetnie zaliczone. Bernie byłby dumny.':'Perfekcyjnie zaliczone. Bernie dałby ci poprowadzić wykład.'}
+function verdict(p){return p<=50?'Niezaliczone.':p<=70?'Zaliczone.':p<=81?'Solidnie zaliczone.':p<=97?'Świetnie zaliczone.':'Perfekcyjnie zaliczone.'}
 function examPct(){const v=S.exam;if(v==null||v==='')return null;if(typeof v=='number')return v;const m=String(v).match(/^(\d+)\/10$/);if(m)return +m[1]*10;const p=parseInt(v);return isNaN(p)?null:p}
 function renderExam(){const el=document.getElementById('exam');if(!ex){const lp=examPct();el.innerHTML=`<p>Losowanych jest 10 poleceń z prezentacji, z różnych baz. Polecenia rozwiązuje się w prawdziwych bazach w wyznaczonym czasie. Po zakończeniu każdą odpowiedź porównuje się z kluczem i zaznacza punkt, jeśli zawiera wszystko, o co pyta polecenie.</p><div class="x-start"><label>Czas: <input type="text" id="exMin" value="60" style="width:70px"> min</label><button class="btn g" onclick="startExam()">Start</button>${lp!=null?`<span class="x-last">Ostatni wynik: <b>${lp}%</b><i class="bern${lp<=50?' fail':''}">${verdict(lp)}</i></span>`:''}</div>`;return}
 const left=Math.max(0,ex.end-Date.now());const mm=Math.floor(left/60000),ss=Math.floor(left%60000/1000);
