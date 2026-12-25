@@ -197,9 +197,6 @@ body{padding-bottom:60px}
 #guide .gx{background:#fff;border:1px dotted var(--dk);padding:8px 10px}
 #guide .gx s{color:var(--mut)}
 #guide .gw{background:var(--tip);border:1px solid #000;padding:8px 10px;margin:8px 0 18px}
-#guide .gl{display:block;font-weight:bold;margin:8px 0 4px}
-#guide .gn{font-size:13px;margin-left:8px}
-#guide .btn:disabled{color:var(--sh)}
 .wiz-opt:disabled{cursor:default;color:#000}
 .simfoot{display:flex;gap:6px;justify-content:flex-end;margin:6px 0 4px}
 .simfoot .btn{margin:0}
@@ -1268,40 +1265,6 @@ function renderTasks(){const g={};TASKS.forEach((t,i)=>{(g[t[0]]=g[t[0]]||[]).pu
 
 /* ---------------- PORADNIK: JAK ZNALEŹĆ AKT ---------------- */
 const GUIDE_FOR=['Dz.U. 1','Dz.U. 2','Dz.U. 3','Dz.U. 4','Dz.U. 6','ISAP 2','ISAP 9'];
-const GEX=[
-{q:'W jakim terminie urząd musi odpowiedzieć na petycję? Podaj aktualny adres ustawy.',t:'o petycjach',re:/petycj/i,
-o:['Ustawa z 11 lipca 2014 r. o petycjach, Dz. U. z 2014 r. poz. 1195','Obwieszczenie o tekście jednolitym, Dz. U. z 2017 r. poz. 1123','Obwieszczenie o tekście jednolitym, Dz. U. z 2018 r. poz. 870'],ok:2,
-w:'petycj',s:'Pytają o petycję, a „termin” i „urząd” pasują do setek aktów. Tytuł to „o petycjach”, więc wspólny początek „petycj” wystarcza: 2 wyniki w ISAP (przy ustawieniu „obowiązujące”) i 3 w Dzienniku Ustaw.',
-r:'Są dwa teksty jednolite, więc bierzesz nowszy, z 2018 r. To, że ma już sporo lat, nie szkodzi: po nim nie ogłoszono żadnej zmiany, więc „ze zm.” nie dopisujesz.'},
-{q:'Kupujesz buty przez internet i nie pasują. Ile masz dni na odstąpienie od umowy? Podaj aktualny adres ustawy.',t:'o prawach konsumenta',re:/konsumen/i,
-o:['Ustawa o zmianie ustawy o przeciwdziałaniu nieuczciwym praktykom rynkowym oraz ustawy o prawach konsumenta, Dz. U. z 2026 r. poz. 1353','Obwieszczenie o tekście jednolitym, Dz. U. z 2026 r. poz. 1244','Obwieszczenie o tekście jednolitym, Dz. U. z 2024 r. poz. 1796'],ok:1,
-w:'konsument',s:'Buty i internet to tylko okoliczności. Ważne jest, kim jesteś: osobą, która kupuje dla siebie, czyli w języku prawniczym konsumentem. „konsument” daje 34 wyniki w ISAP i 108 w Dzienniku Ustaw, a dokładniejsze „prawach konsumenta” tylko 5 i 10.',
-r:'Pozycja 1353 ma wyższy numer, ale to ustawa o zmianie, czyli same poprawki. Bierzesz najnowszy tekst jednolity, poz. 1244. Poprawki ogłoszono już po nim, więc dopisujesz „ze zm.”: Dz. U. z 2026 r. poz. 1244 ze zm. (zmiana wejdzie w życie 27.09.2027).'},
-{q:'Kto ma prawo pochować zmarłego? Podaj aktualny adres ustawy.',t:'o cmentarzach i chowaniu zmarłych',re:/cmentarz|zmar[łl]|chowa/i,
-o:['Obwieszczenie o tekście jednolitym ustawy o cmentarzach i chowaniu zmarłych, Dz. U. z 2025 r. poz. 1590','Obwieszczenie o tekście jednolitym ustawy o grobach i cmentarzach wojennych, Dz. U. z 2018 r. poz. 2337','Ustawa z 31 stycznia 1959 r. o cmentarzach i chowaniu zmarłych, Dz. U. z 1959 r. Nr 11, poz. 62'],ok:0,
-w:'cmentarz',s:'Pierwsze skojarzenie to „pogrzeb”, ale ono prowadzi na manowce: 63 wyniki w ISAP, a wśród nich dużo rozporządzeń o zasiłkach i kosztach pogrzebu. Bierzesz więc słowo z tej samej sytuacji: „cmentarz” (16 wyników w ISAP, 52 w Dzienniku Ustaw).',
-r:'Najpierw patrzysz, czy tytuł zgadza się z tematem, dopiero potem na datę. Ustawa o grobach wojennych też ma tekst jednolity, tylko dotyczy czego innego. Po poz. 1590 nie ogłoszono zmian, więc „ze zm.” nie dopisujesz.'},
-{q:'Pracownik zgłosił, że jego firma łamie prawo, i boi się zwolnienia. Która ustawa go chroni i jaki ma adres?',t:'o ochronie sygnalistów',re:/sygnalis/i,
-o:['Żaden z wyników: nie ma tekstu jednolitego, więc szukam dalej','Ustawa z 14 czerwca 2024 r. o ochronie sygnalistów, Dz. U. z 2024 r. poz. 928'],ok:1,
-w:'sygnalist',s:'Osoba, która zgłasza naruszenia prawa w pracy, to sygnalista. Jeśli nie znasz tego słowa, wpisz sytuację w zwykłą wyszukiwarkę internetową i zobacz, jak nazywają ją prawnicy. „sygnalist” daje po 1 wyniku w ISAP i w Dzienniku Ustaw.',
-r:'Tekstu jednolitego nie ma, bo ustawy dotąd nie zmieniano i nie było czego scalać. Wtedy właściwy jest adres pierwotnej ustawy.'},
-{q:'Podaj adres, pod którym po raz pierwszy ogłoszono ustawę o petycjach.',t:'o petycjach',re:/petycj/i,
-o:['Obwieszczenie o tekście jednolitym, Dz. U. z 2018 r. poz. 870','Ustawa z 11 lipca 2014 r. o petycjach, Dz. U. z 2014 r. poz. 1195'],ok:1,
-w:'petycj',s:'Słowo jest to samo co w pierwszym ćwiczeniu. Zmienia się tylko to, o którą wersję pytają.',
-r:'„Po raz pierwszy ogłoszono” to pytanie o wersję pierwotną. To wyjątek od reguły, więc najnowszego tekstu jednolitego tu nie podajesz.'}];
-const gst=GEX.map(()=>({w:'',p:-1,k:false,s:false}));
-function gexUpd(i){const b=document.getElementById('gexB'+i);if(b)b.disabled=!(gst[i].w.trim()&&(!gst[i].k||gst[i].p>=0))}
-function renderGex(i){const x=GEX[i],g=gst[i],el=document.getElementById('gex'+i);if(!el)return;
-const w0=g.w.trim(),w1=w0.replace(/["„”*]/g,'').trim().toLowerCase(),q='„'+esc(w0)+'”';
-const fb=!x.re.test(w1)?`Wpisałeś ${q}. Porównaj z propozycją i sprawdź oba słowa w wyszukiwarce.`:w1.length>3&&x.t.includes(w1)?`Twoje ${q} też pasuje do tytułu „${x.t}”.${w0.includes('*')?' W Dzienniku Ustaw wpisz je bez gwiazdki.':''}`:`Twoje ${q} to dobry trop, ale w tej formie nie występuje w tytule „${x.t}”. Popraw końcówkę albo ją utnij.`;
-el.innerHTML=`<div class="t-h"><span class="t-id">Ćwiczenie ${i+1}</span>${T.D}</div><div class="t-q">${esc(x.q)}</div>
-<label class="gl" for="gexW${i}">1. Co wpisujesz w pole tytułu?</label><input type="text" id="gexW${i}" value="${esc(g.w)}" autocomplete="off" spellcheck="false" ${g.k?'disabled':''} oninput="gst[${i}].w=this.value;gexUpd(${i})" onkeydown="if(event.key=='Enter'&&this.value.trim())gexGo(${i})">
-${g.k?'':`<button class="btn l" id="gexB${i}" onclick="gexGo(${i})">Szukaj</button><span class="mut gn">Lista wyników pokaże się, gdy wpiszesz słowo.</span>`}
-${g.k?`
-<div class="gl">2. Który wynik wybierasz?</div><div class="wiz-opts" role="group" aria-label="Wyniki do wyboru">${x.o.map((o,k)=>`<button class="wiz-opt ${g.p==k?'sel':''} ${g.s?(k==x.ok?'good':g.p==k?'badx':''):''}" aria-pressed="${g.p==k}" ${g.s?'disabled':''} onclick="gst[${i}].p=${k};renderGex(${i})"><span class="rd"></span><span>${esc(o)}</span></button>`).join('')}</div>`:''}
-${!g.k?'':g.s?`<div class="hint"><p><b>Słowo: „${esc(x.w)}”.</b> ${fb}</p><p>${x.s}</p><p><b>Wynik: ${g.p==x.ok?'dobrze.':'właściwy jest ten na zielono.'}</b> ${x.r}</p></div><button class="btn l" onclick="gst[${i}]={w:'',p:-1,k:false,s:false};renderGex(${i})">Spróbuj jeszcze raz</button>`
-:`<button class="btn l" id="gexB${i}" onclick="gst[${i}].s=true;renderGex(${i})">Pokaż propozycję</button><span class="mut gn">Najpierw wybierz wynik.</span>`}`;gexUpd(i)}
-function gexGo(i){gst[i].k=true;renderGex(i)}
 function openGuide(){const d=document.getElementById('guideD');d.open=true;d.scrollIntoView();d.querySelector('summary').focus({preventScroll:true})}
 function renderGuide(){document.getElementById('guide').innerHTML=`<details id="guideD"><summary>Poradnik. Jak znaleźć akt: krok 1 i 2</summary>
 <p>${T.D} Polecenie podaje temat, a wyszukiwarka chce słowa z tytułu aktu. Ten poradnik pokazuje, jak przejść od jednego do drugiego i co potem wybrać z listy wyników. Przykłady sprawdzone 25.12.2026. Liczby wyników z czasem się zmienią.</p>
@@ -1346,11 +1309,7 @@ function renderGuide(){document.getElementById('guide').innerHTML=`<details id="
 <p>W odpowiedzi podajesz tytuł i datę <b>ustawy</b>, a adres z <b>obwieszczenia</b>: „ustawa z dnia 21 sierpnia 1997 r. o ochronie zwierząt, Dz. U. z 2026 r. poz. 1485”.</p>
 <p class="gw"><b>Skąd to wiadomo?</b> Czytelnik ma pod podanym adresem znaleźć przepis w dzisiejszym brzmieniu. Pierwotna ustawa pokazuje brzmienie dawne, a ustawa o zmianie tylko fragmenty. „ze zm.” ostrzega, że od ogłoszenia tekstu jednolitego doszły poprawki, których w nim nie ma. Dopisujesz je także wtedy, gdy zmianę już ogłoszono, ale jeszcze nie weszła w życie.</p>
 <p>${T.D} <b>Wyjątek.</b> Reguła nie działa, gdy polecenie pyta o wersję pierwotną („pierwszy raz ogłoszono”, „wersja pierwotna”) albo podaje konkretny adres i pyta, co pod nim jest. Wtedy otwierasz dokładnie to, o co pytają.</p>
-
-<h3>Ćwiczenia</h3>
-<p>${T.D} Tematy są inne niż w poleceniach na tej stronie. Wpisujesz słowo, wybierasz wynik i dopiero wtedy odsłaniasz propozycję. Lista wyników jest skrócona i nie zależy od wpisanego słowa. Spróbuj sam, najlepiej z otwartą wyszukiwarką: <a href="${B.isap.u}" target="_blank" rel="noopener">ISAP</a>, <a href="${B.du.u}" target="_blank" rel="noopener">Dziennik Ustaw</a>.</p>
-${GEX.map((x,i)=>`<div class="task" id="gex${i}"></div>`).join('')}
-</details>`;GEX.forEach((x,i)=>renderGex(i))}
+</details>`}
 
 /* ---------------- SYMULATOR ---------------- */
 const FIELDS=['adres publikacyjny','tytuł / fraza w tytule','fraza w treści','hasło tematyczne','status (obowiązujące)','rodzaj aktu','data wydania','sygnatura','sąd / izba','sędzia / przewodniczący','forma orzeczenia','typ składu','rodzaj skarżonego organu','numer CELEX','numer naturalny (rok/numer)','numer sprawy C-/T-','ECLI','depozytariusz','temat umowy','strona umowy','data podpisania / wejścia w życie','etap postępowania (TK)','seria / pozycja OTK ZU'];
